@@ -63,28 +63,28 @@ h3{font-size:14px;margin:18px 0 8px}
 <body>
 <main>
 <h1>Kalkulator AMB Score</h1>
-<p class="sub">Isi data biweek, hasil langsung terhitung. Rumus dan ranking memakai data AMB Biweekly 25 ( 30 Nov - 13 Dec 26).</p>
+<p class="sub">Isi data biweek, hasil langsung terhitung. Rumus dan ranking memakai data <span class="per"></span>.</p>
 
 <div class="grid">
   <section class="card">
     <h2>Input</h2>
     <div class="row">
-      <div><label for="hrs">Worked hours</label><input id="hrs" type="number" step="any" value="61"></div>
+      <div><label for="hrs">Worked hours</label><input id="hrs" type="number" step="any" value="60"></div>
       <div><label for="hpd">Jam per hari</label><input id="hpd" type="number" step="any" value="7.5"></div>
     </div>
     <div class="row">
-      <div><label for="hdl">Total handling</label><input id="hdl" type="number" step="any" value="921"></div>
-      <div><label for="slv">Total solved</label><input id="slv" type="number" step="any" value="235"></div>
+      <div><label for="hdl">Total handling</label><input id="hdl" type="number" step="any" value="1209"></div>
+      <div><label for="slv">Total solved</label><input id="slv" type="number" step="any" value="293"></div>
     </div>
     <div class="row">
-      <div><label for="good">Total good (CSAT)</label><input id="good" type="number" step="any" value="30"></div>
-      <div><label for="bad">Total bad (CSAT)</label><input id="bad" type="number" step="any" value="1"></div>
+      <div><label for="good">Total good (CSAT)</label><input id="good" type="number" step="any" value="29"></div>
+      <div><label for="bad">Total bad (CSAT)</label><input id="bad" type="number" step="any" value="4"></div>
     </div>
-    <label for="qa">Nilai QA (0–100)</label><input id="qa" type="number" step="any" value="93.33">
+    <label for="qa">Nilai QA (0–100)</label><input id="qa" type="number" step="any" value="77.14">
     <button class="btn" id="def" type="button">DEFAULT</button>
-    <div class="note">Ranking dibandingkan dengan 63 agen di AMB Biweekly 23 (posisi Anda disisipkan di antara mereka, jadi totalnya 64). Ini hanya perkiraan, ranking asli bergantung pada skor agen lain di periode yang sama.</div>
+    <div class="note">Ranking dibandingkan dengan <span class="nag"></span> agen di <span class="per"></span> (posisi Anda disisipkan di antara mereka, jadi totalnya <span class="nag1"></span>). Ini hanya perkiraan, ranking asli bergantung pada skor agen lain di periode yang sama.</div>
     <div class="note">DEFAULT mengembalikan target, bobot, dan batas grade ke standar, lalu mengisi input yang pas mencapai poin maksimal per komponen: Handling 15, Solved 15, CSAT 50, QA 20.</div>
-    <div class="note">Worked days = worked hours ÷ jam per hari (mis. 61 ÷ 7,5 = 8,13 hari).</div>
+    <div class="note">Worked days = worked hours ÷ jam per hari (mis. 60 ÷ 7,5 = 8 hari).</div>
   </section>
 
   <section class="card">
@@ -106,11 +106,11 @@ h3{font-size:14px;margin:18px 0 8px}
   <div class="flags" id="badges"></div>
   <div class="g2">
     <div><h3>Progress per komponen</h3><div id="bars"></div></div>
-    <div><h3>Dibanding rata-rata 63 agen</h3><div class="wrap"><table id="cmp"></table></div><div class="note">Selisih dalam poin persen.</div></div>
+    <div><h3>Dibanding rata-rata <span class="nag"></span> agen</h3><div class="wrap"><table id="cmp"></table></div><div class="note">Selisih dalam poin persen.</div></div>
   </div>
   <h3>Target naik peringkat</h3><ul id="goals"></ul>
   <h3>Kalau kamu menambah...</h3><div class="wrap"><table id="whatif"></table></div>
-  <div class="note">Semua angka di sini simulasi dari data AMB Biweekly 25 (30 Nov - 13 Dec 26). Ranking asli bergantung pada skor seluruh agen di periode yang sama.</div>
+  <div class="note">Semua angka di sini simulasi dari data <span class="per"></span>. Ranking asli bergantung pada skor seluruh agen di periode yang sama.</div>
 </section>
 <section class="card" style="margin-top:16px">
   <h2>Simulasi Ranking</h2>
@@ -119,7 +119,7 @@ h3{font-size:14px;margin:18px 0 8px}
     <thead><tr><th>#</th><th>Nama</th><th>AMB</th><th>Grade</th><th>Handling</th><th>Solved</th><th>CSAT</th><th>QA</th></tr></thead>
     <tbody id="simtb"></tbody>
   </table></div>
-  <div class="note">Posisi kamu (baris oranye) disisipkan di antara 63 agen AMB Biweekly 23 (02 - 15 Nov 2026). Handling dan Solved adalah rata-rata per hari. Nomor urut lain bergeser satu jika kamu masuk di atasnya.</div>
+  <div class="note">Posisi kamu (baris oranye) disisipkan di antara <span class="nag"></span> agen <span class="per"></span>. Handling dan Solved adalah rata-rata per hari. Nomor urut lain bergeser satu jika kamu masuk di atasnya.</div>
 </section>
 
 <details class="card">
@@ -137,7 +137,7 @@ h3{font-size:14px;margin:18px 0 8px}
     
     
   </div>
-  <div class="note">Rumus: AMB = Σ (nilai ÷ target × bobot). CSAT = good ÷ (good + bad). Grade mengikuti posisi ranking di data AMB Biweekly 23: A = peringkat 1–7, B = 8–56, C = 57–59, D = 60 ke bawah. Penanda "di bawah target" hanya membandingkan CSAT dan QA dengan targetnya.</div>
+  <div class="note">Rumus: AMB = Σ (nilai ÷ target × bobot). CSAT = good ÷ (good + bad). Grade mengikuti posisi ranking di data <span class="per"></span>: A = peringkat 1–7, B = 8–46, C = 47–58, D = 59 ke bawah. Agent yang kena ZTP otomatis Grade D berapa pun skornya; simulasi kamu menganggap tidak ada ZTP. Penanda "di bawah target" hanya membandingkan CSAT dan QA dengan targetnya.</div>
 </details>
 </main>
 
@@ -146,16 +146,14 @@ const $=id=>document.getElementById(id);
 const n=id=>parseFloat($(id).value)||0;
 const pct=(x,d=2)=>(x*100).toFixed(d).replace('.',',')+'%';
 const num=(x,d=2)=>x.toFixed(d).replace('.',',');
-const REF_OLD=[1.16254768,1.151124308,1.148095379,1.134490015,1.131116564,1.126206011,1.120508779,1.106214121,1.104022996,1.103721887,1.103160409,1.10313234,1.100805354,1.092534843,1.089766872,1.089689275,1.085430773,1.083060059,1.080880686,1.079611267,1.079517393,1.078954283,1.069593204,1.067334336,1.065422733,1.065168808,1.06302272,1.062575545,1.050331247,1.047893896,1.046877911,1.045122606,1.04257336,1.042146346,1.040023712,1.039697918,1.032206296,1.022632875,1.021718817,1.015899732,1.009953821,1.006779147,1.005268203,1.0027061,1.000713307,0.9921294654,0.9906191411,0.9832677783,0.9784265576,0.9711647169,0.969401457,0.9667069119,0.9536430605,0.9518824717,0.9398652673,0.9232363526,0.9193389558,0.8959369243];
-const DATA_OLD=[[1.16254768,'A',113.24,28.89,96.77,93.33],[1.151124308,'A',116.47,31.88,91.67,94.38],[1.148095379,'A',124.18,31.71,90.74,91.43],[1.134490015,'A',118.82,27.11,90.91,100],[1.131116564,'A',112.01,31.68,88,100],[1.126206011,'A',110.79,32.36,86.96,100],[1.120508779,'B',118.6,28.98,89.29,93.75],[1.106214121,'B',116.3,24.6,93.33,87],[1.104022996,'B',112.5,32,85.19,95],[1.103721887,'B',115.66,30.89,83.87,100],[1.103160409,'B',111.83,31.25,84.44,99.38],[1.10313234,'B',113.55,31.29,83.87,100],[1.100805354,'B',112.71,28.29,88.89,91.25],[1.092534843,'B',112.39,26.2,87.5,97.5],[1.089766872,'B',111.88,28.63,86.36,93.75],[1.089689275,'B',112.93,42.86,75.61,90],[1.085430773,'B',114,30.7,87.88,80],[1.083060059,'B',111.72,29.9,85.71,89.38],[1.080880686,'B',111.59,30.8,86.05,85],[1.079611267,'B',113.26,27.72,86.11,91.25],[1.079517393,'B',113.33,29.17,83.33,96.25],[1.078954283,'B',112,34.13,80,94.44],[1.069593204,'B',110.57,26.57,85.71,92.5],[1.067334336,'B',110.71,30.24,80,100],[1.065422733,'B',110.88,31.75,80,95],[1.065168808,'B',112.6,33.16,81.58,85],[1.06302272,'B',111.9,32.62,79.31,93.13],[1.062575545,'B',114.51,26.31,83.33,95],[1.050331247,'B',111.14,34.58,75,96.25],[1.047893896,'B',112.72,26.41,81.82,93.75],[1.046877911,'B',112.5,38.35,70.73,97.5],[1.045122606,'B',111.89,22.01,85,94.38],[1.04257336,'B',113.04,28.26,82,85.56],[1.042146346,'B',113.25,26.79,80.56,93.75],[1.040023712,'B',112.98,26.25,78.79,100],[1.039697918,'B',112.02,27.12,80.56,92.5],[1.032206296,'B',110.4,23.38,85,85.56],[1.022632875,'B',112.79,28.09,76.47,94.44],[1.021718817,'B',113.14,34.5,71.79,91.88],[1.015899732,'B',114.71,19.63,85.19,84.38],[1.009953821,'B',113,28.25,74.07,95.56],[1.006779147,'B',114.9,22.6,80.65,86.67],[1.005268203,'B',112.79,21.53,82.76,83.33],[1.0027061,'B',114.75,28.39,73.33,93],[1.000713307,'B',114.46,23.37,82.14,77.22],[0.9921294654,'C',112.69,28.83,75,82.78],[0.9906191411,'C',122.68,16.07,80,93.33],[0.9832677783,'C',112.11,27.83,71.79,91.88],[0.9784265576,'C',111.62,26.58,72.09,92.22],[0.9711647169,'C',112.6,37.6,62.07,91.25],[0.969401457,'C',119.89,29.13,69.44,84.44],[0.9667069119,'C',111.61,28.13,66.67,100],[0.9536430605,'C',113.98,31.23,65.22,88.75],[0.9518824717,'C',112.86,22.98,69.23,97.5],[0.9398652673,'C',113.75,35.19,58.54,93.33],[0.9232363526,'D',114.47,25.46,67.74,81.11],[0.9193389558,'D',113.68,32.89,60,85],[0.8959369243,'D',111.55,34.01,59.38,74.29]];
-const NAMES_OLD=['Abdur Rofiq','Erian Iman','Stefanus Setiono','Reyhan Pratama','Muhamad Surahman','Moehammad Muzaki','Gita Prameswari','Siti Ngaropah','Sulaksono Damarjati','Nadilla Rahmitha','Muhammad Wibowo','Diah Wulandari','Anisa Pritama','Khansa Listyowati','Nur Putro','Mohamad Firdaus','Dimas Saputra','Farois Majid','Tulus Utomo','Yesica Setyawan','Sisaria Anugrah','Bagas Setiawan','Muhammad Laksono','Moch Septyan','Alif Saputra','Hasnita Rizqiah','Zefanya Setiawan','Adella Sari','Wisnu Adji','Farah Aryaresta','Lilin Ranny','Ria Aryanta','Amandito Kurniawan','Eka Septiyaningsih','Nurul Afisah','Febrianto Syah','Bimo Ansori','Rohmad Ardani','Isna Ariyanto','Bima Dianiswara','Ayu Lestari','Adhitya Putra','Isnaini Qoriah','Lusyana Putri','Fata Azmi','Mukti Prasojo','Fara Sari','Meirina Salwa','Dhina Faricha','Alifah Nugraha','Alfin Kausar','Fatwa Shaka','Salsa Bella','Sherli Mutiaraningtias','Desiana Rahayuningsih','Tiara Putri','Ratna Putri','Sulthan Naufal'];
-const NAMES_OLD2=['Stefanus Setiono','Moehammad Muzaki','Fata Azmi','Tiara Putri','Adhitya Putra','Yesica Setyawan','Siti Ngaropah','Tulus Utomo','Sherli Mutiaraningtias','Hasnita Rizqiah','Abdur Rofiq','Muhamad Surahman','Gita Prameswari','Muhammad Wibowo','Bima Dianiswara','Ria Aryanta','Fara Sari','Farah Aryaresta','Lilin Ranny','Farois Majid','Diah Wulandari','Zefanya Setiawan','Ayu Lestari','Sisaria Anugrah','Nur Putro','Dimas Saputra','Febrianto Syah','Amandito Kurniawan','Khansa Listyowati','Isnaini Qoriah','Bimo Ansori','Desiana Rahayuningsih','Ratna Putri','Alfin Kausar','Nurul Afisah','Erian Iman','Alif Saputra','Moch Septyan','Dhina Faricha','Muhammad Laksono','Mukti Prasojo','Sulaksono Damarjati','Eka Septiyaningsih','Reyhan Pratama','Lusyana Putri','Isna Ariyanto','Anisa Pritama','Wisnu Adji','Meirina Salwa','Adella Sari','Alifah Nugraha','Fatwa Shaka','Bagas Setiawan'];
-// biweek 202624: [AMB, handling/hari, solved/hari, CSAT %, QA]; grade mengikuti posisi: A 1-6, B 7-42, C 43-50, D 51+
-const RAW_OLD=[[1.1797,124.74,32.43,94.64,91.67],[1.1613,112.69,32.02,94,93.75],[1.1562,114.35,26.74,97.06,94.38],[1.1348,112.61,31.96,88.89,97.78],[1.1303,119.28,27.74,94.74,83.75],[1.1292,113.21,28.89,91.11,95.71],[1.1290,116.1,22.5,97.14,91.25],[1.1261,110.51,30.22,90.7,93.75],[1.1260,114.77,28.86,91.43,92.22],[1.1257,114.55,36.68,85.11,91.88],[1.1224,111.44,31.25,87.76,98.13],[1.1220,111.25,28.65,89.29,100],[1.1217,118.27,29.88,88.57,94.44],[1.1060,111.8,31.9,87.88,88],[1.1027,117.12,23.84,90,97.5],[1.0966,116.72,30.12,89.47,80],[1.0888,124.44,20.18,92.31,88.5],[1.0861,113.53,26.51,85.29,100],[1.0824,112.71,33.75,78.95,100],[1.0770,113.59,29.9,82.5,95.63],[1.0736,113.38,32.73,80.95,91.67],[1.0732,112.79,29.33,83.64,92.22],[1.0720,112.72,27.99,83.87,94.44],[1.0690,112.7,32.43,80.77,91.25],[1.0613,115,31.59,81.82,85],[1.0599,111.89,27.3,83.33,92.78],[1.0521,112.01,25.23,87.5,81.11],[1.0474,110.56,29.22,79.31,95.5],[1.0436,112.4,25.56,80,100],[1.0410,112.4,18.45,90.91,82.5],[1.0387,113.48,25.98,83.78,83.75],[1.0342,112.86,33.45,72.73,97.78],[1.0303,112.61,36.21,69.23,100],[1.0301,115,30.21,76.19,91.88],[1.0252,112.99,27.37,75.68,100],[1.0246,117.67,30.1,74.36,93.75],[1.0157,112.11,32.27,75.86,82.5],[1.0141,116.84,27.73,76.09,90],[1.0130,112.71,29.37,75,91.25],[1.0099,112.11,25.23,80.49,83.5],[1.0083,110.9,28.56,77.27,85],[1.0050,114.22,32.94,69.77,93.89],[0.9997,112.5,27.09,72.41,99.38],[0.9920,112.28,24.71,77.14,87],[0.9896,114.38,24.97,72.5,98.75],[0.9892,116.35,35.19,66.67,89],[0.9853,111.51,30.11,70.73,90.63],[0.9781,112.9,32.4,66.67,93.33],[0.9761,112.5,27.04,75,80],[0.9686,112.88,23.65,70.37,100],[0.9655,112.29,41.3,62.07,79],[0.9522,114.19,27.58,73.33,71.5],[0.9402,112.97,31.29,65.71,81.25]];
-// AMB Biweekly 23 (02 - 15 Nov 2026), biweek 202625: [AMB, handling/hari, solved/hari, CSAT %, QA]; grade mengikuti posisi: A 1-7, B 8-56, C 57-59, D 60+
-const NAMES=['Stefanus Setiono','Tulus Utomo','Yesica Setyawan','Lusyana Putri','Hasnita Rizqiah','Tiara Putri','Abdur Rofiq','Muhammad Laksono','Muhamad Surahman','Sulaksono Damarjati','Farah Aryaresta','Bimo Ansori','Reyhan Pratama','Clarinta Puspita','Tian Windani','Meirina Salwa','Alfin Kausar','Fata Azmi','Wisnu Adji','Ayu Hidayah','Moehammad Muzaki','Anisa Pritama','Lilin Ranny','Danita Prasasti','Gita Prameswari','Alif Saputra','Febrianto Syah','Mery Sari','Ria Aryanta','Siti Ngaropah','Adhitya Putra','Ayu Lestari','Sherli Mutiaraningtias','Desiana Rahayuningsih','Erian Iman','Alifah Nugraha','Dimas Saputra','Moch Septyan','Mukti Prasojo','Eka Septiyaningsih','Adella Sari','Isnaini Qoriah','Sisaria Anugrah','Amandito Kurniawan','Farois Majid','Nur Putro','Diah Wulandari','Fara Sari','Bagas Setiawan','Dhina Faricha','Ratna Putri','Meliana Rachmawati','Muhammad Wibowo','Zefanya Setiawan','Fatwa Shaka','Nanda Pertiwi','Khansa Listyowati','Bima Dianiswara','Isna Ariyanto','Clarissa Sepvira','Nurul Afisah','Dinda Puspita','Indah Astuti'];
-const RAW=[[1.1962,131.75,35.38,95.35,85],[1.1686,112.71,30.51,95.92,95],[1.1474,112.99,30.58,91.11,100],[1.1408,113.49,26.58,93.33,100],[1.1392,113.43,35.46,87.76,93.75],[1.1382,113.62,29.55,90.48,100],[1.1347,111.95,28.81,92.68,94.29],[1.1321,110.9,27,93.94,94.44],[1.1274,115.4,31.6,87.1,99.17],[1.1141,113.31,33.98,85.42,93.33],[1.1133,112.71,25.71,90.91,97.5],[1.1102,113.8,28.06,89.47,93.75],[1.1102,116.15,27.79,87.27,100],[1.1062,112.99,33.31,83.87,96.5],[1.1058,113.2,36,83.72,89.55],[1.1011,112.41,33.42,82.05,100],[1.0993,116.85,28.37,87.18,93.18],[1.0972,113.87,27.04,88.37,93.75],[1.0903,111.79,36.39,78.13,100],[1.0890,112.72,29.89,86.21,90],[1.0866,110.6,32,82.98,95],[1.0848,112.81,32.88,80,100],[1.0824,112,37.5,76,100],[1.0821,112.82,32.85,80.56,97],[1.0818,122.86,32.17,80.49,92.5],[1.0770,112.6,35.17,78.95,93.75],[1.0756,111.52,30.33,83.33,92.5],[1.0748,112.69,32.37,80,96.67],[1.0723,115.7,29.4,80.43,100],[1.0655,116.63,23.06,90,82.22],[1.0655,116.25,30.39,83.33,84.5],[1.0645,112.73,25.8,84,96.25],[1.0627,113.25,27.47,85.29,86.5],[1.0569,114.69,36.56,72.73,99.17],[1.0522,117.43,29.04,77.42,100],[1.0516,113.4,40.63,71.43,90.91],[1.0510,112.32,28.92,82.5,86.67],[1.0463,113.8,30.93,81.08,82.78],[1.0446,112.68,29.54,79.31,92],[1.0443,112.96,28.15,80,93.13],[1.0427,112.84,26.31,81.25,93.33],[1.0402,117.19,21.09,82.61,98.75],[1.0372,113.89,27.43,79.17,93.75],[1.0368,112.04,27.13,77.78,100],[1.0341,111.86,31.71,76.47,90.91],[1.0338,115.06,32.94,77.27,82.92],[1.0314,114.47,28.03,75.76,100],[1.0264,118.94,16.83,83.33,100],[1.0233,112.71,28.66,78.13,88],[1.0230,111.83,26.54,78.13,94],[1.0192,113.34,30.19,75,91.67],[1.0187,114.53,30.3,75.76,87.92],[1.0183,115.48,33.57,69.44,98.75],[1.0150,112.68,29.91,74.47,92.5],[1.0065,112.31,27.94,78.38,81.36],[1.0043,112.5,30.57,72.22,93],[0.9990,112.02,28.1,73.33,93.75],[0.9970,115.62,23.08,78.79,86.25],[0.9940,113.92,30.76,68.09,100],[0.9906,112.88,30.19,75,78.33],[0.9777,112.71,29.47,69.7,91.25],[0.9697,114.26,34.74,64.71,88.57],[0.9684,113.81,32.14,63.33,99.5]];
-const DATA=RAW.map((d,i)=>[d[0],i<7?'A':i<56?'B':i<59?'C':'D',d[1],d[2],d[3],d[4]]);
+// Ganti tiap periode baru: PERIODE, CUT (peringkat terakhir grade A, B, C), ZTP (peringkat yang auto D), NAMES, RAW
+const PERIODE='AMB Biweekly 23 (02 - 15 Nov 2026)';
+const CUT=[7,46,58],ZTP=[17];
+const NAMES=['Stefanus Setiono','Ayu Hidayah','Danita Prasasti','Yesica Setyawan','Sulaksono Damarjati','Muhamad Surahman','Wisnu Adji','Clarissa Sepvira','Amandito Kurniawan','Reyhan Pratama','Dinda Puspita','Isna Ariyanto','Nurul Afisah','Sisaria Anugrah','Siti Ngaropah','Ayu Lestari','Tiara Putri','Erian Iman','Nur Putro','Adella Sari','Bimo Ansori','Muhammad Laksono','Farah Aryaresta','Khansa Listyowati','Diah Wulandari','Ratna Putri','Ria Aryanta','Isnaini Qoriah','Mery Sari','Meliana Rachmawati','Fara Sari','Alfin Kausar','Clarinta Puspita','Farois Majid','Tulus Utomo','Abdur Rofiq','Moch Septyan','Desiana Rahayuningsih','Fatwa Shaka','Gita Prameswari','Muhammad Wibowo','Tian Windani','Adhitya Putra','Nanda Pertiwi','Febrianto Syah','Bima Dianiswara','Dimas Saputra','Moehammad Muzaki','Bagas Setiawan','Sherli Mutiaraningtias','Lusyana Putri','Indah Astuti','Hasnita Rizqiah','Alifah Nugraha','Eka Septiyaningsih','Zefanya Setiawan','Fata Azmi','Alif Saputra','Meirina Salwa','Dhina Faricha','Anisa Pritama','Mukti Prasojo'];
+// [AMB, handling/hari, solved/hari, CSAT %, QA] urut ranking
+const RAW=[[1.1621,151.13,36.63,87.88,77.14],[1.1564,196.02,40.99,67.27,100],[1.1439,203.33,31.7,73.33,95],[1.1338,113.06,30.28,90.38,96.67],[1.1326,114.93,28.46,94.44,86.67],[1.1318,117.79,29.33,93.33,85.71],[1.1308,111.78,30.81,88.89,99.44],[1.1096,196.08,43.76,60.47,92.78],[1.1091,111.47,22.6,92.31,100],[1.1050,122.89,23.89,90.63,92.78],[1.1047,187.65,37.24,66.67,92.5],[1.1021,112.5,36.59,81.82,92.78],[1.1019,114.3,28.01,90.32,86.88],[1.1014,112.71,27.43,86.96,100],[1.1003,116.7,19.9,92.86,97.86],[1.0925,112.69,24,88.46,100],[1.0917,113.19,24.91,87.5,100],[1.0916,123.33,25.56,91.18,80],[1.0907,114.26,35.93,82.98,84.29],[1.0872,112.6,23.94,89.47,94.44],[1.0868,115,25.34,88,93.75],[1.0828,112.18,22.92,88.24,99.29],[1.0790,112.77,25.98,85.71,97.14],[1.0751,112.59,22.59,89.29,92.86],[1.0741,113.28,27.97,83.33,96.88],[1.0738,113.11,25.47,85.29,97.14],[1.0717,123.6,29.28,80,96.43],[1.0698,112.19,21.25,96.3,71.67],[1.0665,187.02,36.21,62.26,92.22],[1.0627,189.97,34.81,62.5,91.5],[1.0569,120.94,14.17,92.31,91.43],[1.0564,118.01,25.92,81.82,95.71],[1.0472,195.59,38.86,55.88,91.11],[1.0365,114.52,29.33,80.56,83.57],[1.0340,111.46,28.96,85.71,68.75],[1.0323,115.04,28.1,80,86.25],[1.0321,114.7,20.5,88.24,80],[1.0273,113.67,25.57,80,91.43],[1.0243,111.85,22.22,80,100],[1.0219,124.46,26.85,73.33,100],[1.0167,111.97,27.99,75,97.14],[1.0121,191.2,38.06,51.16,94.44],[1.0105,115.67,26.51,78.57,84.29],[1.0046,186.64,29.76,58.14,93.33],[1.0018,111.27,25.17,74.36,100],[1.0009,128.2,14.88,87.5,73.75],[0.9924,112.59,22.41,75.86,97.14],[0.9891,111.35,30.31,70.83,91.67],[0.9813,114.69,24.69,77.27,80],[0.9811,113.5,19.88,81.25,80.63],[0.9808,112.97,21.36,76.47,92.22],[0.9798,192.48,43.79,48.65,71.25],[0.9783,117.12,30.92,72,77.5],[0.9726,113.91,30.19,68.89,88.75],[0.9723,112.99,21.43,72.73,100],[0.9710,112.62,20.88,75,93.75],[0.9661,117.63,23.64,73.08,87.14],[0.9634,110.96,35.87,65.71,81.43],[0.9524,112.6,24.83,73.91,78],[0.9325,112.15,26.31,65.22,92.86],[0.9198,113.01,24.83,62.5,98.89],[0.8848,110.85,25.04,61.9,85]];
+const gradeOf=r=>r<=CUT[0]?'A':r<=CUT[1]?'B':r<=CUT[2]?'C':'D';
+const DATA=RAW.map((d,i)=>[d[0],ZTP.includes(i+1)?'D':gradeOf(i+1),d[1],d[2],d[3],d[4]]);
 const REF=DATA.map(d=>d[0]);
 function renderSim(amb,h,s,c,q,g,r){
   const box=$('simbox'),st=box.scrollTop;
@@ -188,7 +186,7 @@ let prevTop=null,prevAll=null;
 function insights(amb,comps,r){
   const o=cur(),tot=o.good+o.bad,csat=tot>0?o.good/tot*100:0,N=DATA.length+1;
   const nm=['Handling','Solved','CSAT','QA'],av=avgs(),avgAmb=REF.reduce((a,b)=>a+b,0)/REF.length;
-  const top=r<=7,allOk=comps.every(c=>c[2]>=0.9999);
+  const top=r<=CUT[0],allOk=comps.every(c=>c[2]>=0.9999);
   let worst=-1,wl=0.0005;
   comps.forEach((c,i)=>{const l=(1-c[2])*c[3];if(l>wl){wl=l;worst=i}});
   // 3. progress bars
@@ -204,8 +202,8 @@ function insights(amb,comps,r){
   const need=t=>{let k=0;while(k<500&&ambOf({...o,good:o.good+k})<=t)k++;return k<500?k:null};
   if(r>1){const t=DATA[r-2][0],k=need(t);G.push(`Kurang <b>${num(t-amb,4)}</b> AMB untuk menyalip ${NAMES[r-2]} (#${r-1}).`+(k?` Setara tambah <b>${k} good CSAT</b> tanpa bad baru.`:''))}
   else G.push(`Kamu di <b>puncak</b> simulasi, unggul ${num(amb-DATA[0][0],4)} AMB dari ${NAMES[0]}.`);
-  if(r>7){const t=DATA[6][0],k=need(t);G.push(`Jarak ke <b>Top 7 (Grade A)</b>: ${num(t-amb,4)} AMB, melewati ${NAMES[6]}.`+(k?` Setara tambah <b>${k} good CSAT</b>.`:''))}
-  if(r>56)G.push(`Jarak ke <b>Grade B</b>: ${num(DATA[55][0]-amb,4)} AMB, melewati ${NAMES[55]}.`);
+  if(r>CUT[0]){const t=DATA[CUT[0]-1][0],k=need(t);G.push(`Jarak ke <b>Top 7 (Grade A)</b>: ${num(t-amb,4)} AMB, melewati ${NAMES[CUT[0]-1]}.`+(k?` Setara tambah <b>${k} good CSAT</b>.`:''))}
+  if(r>CUT[1])G.push(`Jarak ke <b>Grade B</b>: ${num(DATA[CUT[1]-1][0]-amb,4)} AMB, melewati ${NAMES[CUT[1]-1]}.`);
   $('goals').innerHTML=G.map(x=>'<li>'+x+'</li>').join('');
   // 2. what-if
   const S=[['+1 good CSAT',{good:o.good+1}],['+5 good CSAT',{good:o.good+5}],['+10 good CSAT',{good:o.good+10}]];
@@ -218,8 +216,8 @@ function insights(amb,comps,r){
   const kT=(tot>0&&csat<n('tc'))?Math.ceil((n('tc')/100*tot-o.good)/(1-n('tc')/100)):0;
   let ic,m;
   if(top){ic='🏆';m=`Luar biasa! Dengan angka ini kamu masuk <b>Top 7 (Grade A)</b>, peringkat #${r} dari ${N}. Pertahankan CSAT dan QA-nya.`}
-  else if(amb>=avgAmb){ic='💪';m=`Bagus! AMB kamu di atas rata-rata (${num(avgAmb,4)}). Tinggal ${num(DATA[6][0]-amb,4)} lagi menuju Top 7.`}
-  else if(r<60){ic='🚀';m=`Kamu masih punya ruang untuk naik. ${worst>=0?`<b>${nm[worst]}</b> adalah komponen yang paling menahan poinmu, mulai dari situ.`:'Semua target sudah tercapai, tinggal tambah di atas target.'}`}
+  else if(amb>=avgAmb){ic='💪';m=`Bagus! AMB kamu di atas rata-rata (${num(avgAmb,4)}). Tinggal ${num(DATA[CUT[0]-1][0]-amb,4)} lagi menuju Top 7.`}
+  else if(r<=CUT[2]){ic='🚀';m=`Kamu masih punya ruang untuk naik. ${worst>=0?`<b>${nm[worst]}</b> adalah komponen yang paling menahan poinmu, mulai dari situ.`:'Semua target sudah tercapai, tinggal tambah di atas target.'}`}
   else{ic='🌱';m=`Posisi ini bukan penilaian akhir, setiap biweek adalah kesempatan baru. Mulai dari satu langkah kecil dulu${worst>=0?`: fokus ke <b>${nm[worst]}</b>`:''}.`}
   if(tot===0)m+=' Isi data CSAT supaya simulasi lengkap.';
   else if(kT>0)m+=` CSAT ${num(csat)}% masih di bawah target ${num(n('tc'),0)}%, butuh <b>${kT} good lagi</b> (tanpa bad baru) untuk sampai target. Bobot CSAT besar, jadi ini pengungkit terbesarmu.`;
@@ -250,12 +248,12 @@ function calc(){
     return `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${pct(c[2])}</td><td>${pct(c[3],0)}</td><td>${pct(p)}</td></tr>`}).join('');
   $('wt').textContent=pct(w,0);$('pt').textContent=pct(amb);
   $('amb').textContent=num(amb,4);
-  const r0=REF.filter(x=>x>amb).length+1;const g=r0<=7?'A':r0<=56?'B':r0<=59?'C':'D';
+  const r0=REF.filter(x=>x>amb).length+1;const g=gradeOf(r0);
   const gc={A:'var(--ok)',B:'var(--ac)',C:'var(--warn)',D:'var(--bad)'}[g];
   const el=$('grade');el.textContent='Grade '+g;el.style.color=gc;el.style.borderColor=gc;
   let gn='';
   if(g==='A')gn='Zona Grade A (Top 7)';
-  else{const nx=g==='B'?DATA[6][0]:g==='C'?DATA[55][0]:DATA[58][0];gn='Butuh +'+num(nx-amb,4)+' lagi untuk naik grade';}
+  else{const nx=DATA[CUT[g==='B'?0:g==='C'?1:2]-1][0];gn='Butuh +'+num(nx-amb,4)+' lagi untuk naik grade';}
   $('gnote').textContent=gn;
   const r=REF.filter(x=>x>amb).length+1;
   $('rank').textContent='Perkiraan ranking: #'+r+' dari '+(REF.length+1)+' (top '+Math.round(r/(REF.length+1)*100)+'%)';
@@ -276,6 +274,9 @@ function setDefault(){
 $('def').addEventListener('click',setDefault);
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
 $('goMe').addEventListener('click',goMe);
+document.querySelectorAll('.per').forEach(e=>e.textContent=PERIODE);
+document.querySelectorAll('.nag').forEach(e=>e.textContent=DATA.length);
+document.querySelectorAll('.nag1').forEach(e=>e.textContent=DATA.length+1);
 calc();goMe();
 </script>
 </body>
